@@ -35,8 +35,7 @@ module.exports = function (app, express) {
   // Behind an HTTPS proxy, req.secure (needed for the Secure session cookie) and
   // req.ip (used by the rate limiters) only reflect the client when the proxy is trusted.
   if (settings.TRUST_PROXY) {
-    const hops = Number(settings.TRUST_PROXY);
-    app.set("trust proxy", Number.isInteger(hops) ? hops : settings.TRUST_PROXY);
+    app.set("trust proxy", settings.TRUST_PROXY);
   } else if (isProduction) {
     console.warn("WARNING: TRUST_PROXY is not set; production session cookies need an HTTPS proxy");
   }
